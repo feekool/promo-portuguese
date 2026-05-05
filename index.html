@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#006633">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Feekool Português — Форум для изучения португальского за 1 минуту | Курсы, практика, сообщество</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fafbfc;
+            color: #1a1f2c;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            font-size: clamp(14px, 1.8vw, 16px);
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 clamp(16px, 4vw, 24px);
+        }
+        
+        /* Header & nav */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: clamp(12px, 3vw, 20px) 0;
+            border-bottom: 1px solid #eaeef2;
+            gap: clamp(12px, 3vw, 16px);
+            top: 0;
+            background: rgba(250, 251, 252, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            position: sticky;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: clamp(10px, 2.5vw, 14px);
+            min-width: 0;
+        }
+        .github-cat-link {
+            display: inline-flex;
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+        .github-cat-link:hover { transform: scale(1.05); }
+        .cat-icon {
+            width: clamp(40px, 8vw, 48px);
+            height: clamp(40px, 8vw, 48px);
+            background: linear-gradient(135deg, #006633, #009966);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: clamp(20px, 5vw, 28px);
+            box-shadow: 0 2px 8px rgba(0,102,51,0.2);
+            font-weight: bold;
+        }
+        .brand h1 {
+            font-size: clamp(1.4rem, 4vw, 1.7rem);
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #006633, #004d26);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+        .brand p {
+            font-size: clamp(0.75rem, 2.5vw, 0.85rem);
+            color: #4b5b6c;
+        }
+        .btn-group {
+            display: flex;
+            gap: clamp(10px, 2.5vw, 14px);
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            flex: 1;
+            min-width: 0;
+        }
+        
+        /* Buttons - mobile first */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(10px, 2.5vw, 12px) clamp(16px, 4vw, 24px);
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            font-size: clamp(0.9rem, 2.8vw, 1rem);
+            text-align: center;
+            min-height: 44px;
+            min-width: 44px;
+            white-space: nowrap;
+            cursor: pointer;
+            border: none;
+            gap: 6px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #006633, #004d26);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,102,51,0.25);
+        }
+        .btn-primary:hover, .btn-primary:active {
+            background: linear-gradient(135deg, #004d26, #003319);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,102,51,0.35);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #cbd5e1;
+            color: #1e2a3a;
+        }
+        .btn-outline:hover, .btn-outline:active {
+            background: #f0f4f9;
+            border-color: #006633;
+            color: #006633;
+            transform: translateY(-1px);
+        }
+        .btn-large {
+            padding: clamp(12px, 3vw, 14px) clamp(24px, 6vw, 36px);
+            font-size: clamp(0.95rem, 3vw, 1.05rem);
+        }
+        .btn-full-mobile {
+            width: 100%;
+            max-width: 320px;
+        }
+        
+        /* Hero */
+        .hero {
+            padding: clamp(40px, 8vw, 60px) 0 clamp(30px, 6vw, 40px);
+            text-align: center;
+            background: linear-gradient(180deg, #f0fff4 0%, #fafbfc 100%);
+            border-radius: 0 0 clamp(32px, 6vw, 48px) clamp(32px, 6vw, 48px);
+            margin-bottom: clamp(24px, 5vw, 40px);
+        }
+        .hero h2 {
+            font-size: clamp(1.8rem, 6vw, 2.6rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(145deg, #004d26, #008040);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: clamp(16px, 4vw, 20px);
+            line-height: 1.2;
+        }
+        .hero .highlight {
+            background: linear-gradient(135deg, #e6f7ec, #ccf0d9);
+            color: #006633;
+            padding: clamp(4px, 1.5vw, 6px) clamp(12px, 3vw, 16px);
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: clamp(0.9rem, 2.8vw, 1rem);
+            font-weight: 600;
+            margin-bottom: clamp(16px, 4vw, 24px);
+            flex-wrap: wrap;
+            justify-content: center;
+            border: 1px solid #b3e0c2;
+        }
+        .hero p {
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
+            color: #2c3e4e;
+            max-width: 800px;
+            margin: 0 auto clamp(20px, 5vw, 24px);
+            line-height: 1.4;
+        }
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: clamp(10px, 2.5vw, 14px);
+            justify-content: center;
+            margin-top: clamp(16px, 4vw, 24px);
+        }
+        .badge-speed {
+            background: linear-gradient(135deg, #e6f7ec, #ccf0d9);
+            color: #006633;
+            border-radius: 30px;
+            padding: clamp(6px, 2vw, 8px) clamp(14px, 3.5vw, 18px);
+            font-weight: 600;
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin: clamp(16px, 4vw, 24px) auto 0;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 100%;
+            border: 1px solid #b3e0c2;
+        }
+        
+        /* Sections */
+        .section {
+            padding: clamp(40px, 8vw, 60px) 0;
+            border-bottom: 1px solid #eef2f6;
+        }
+        .section-title {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            font-weight: 700;
+            margin-bottom: clamp(24px, 6vw, 40px);
+            text-align: center;
+            letter-spacing: -0.3px;
+            line-height: 1.3;
+            color: #004d26;
+        }
+        
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: clamp(20px, 4vw, 32px);
+        }
+        .card {
+            background: white;
+            border-radius: clamp(20px, 4vw, 28px);
+            padding: clamp(20px, 4vw, 28px) clamp(16px, 3vw, 20px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid #edf2f7;
+            border-top: 4px solid #006633;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(8px, 2vw, 12px);
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #006633;
+            box-shadow: 0 20px 30px -12px rgba(0,102,51,0.15);
+        }
+        .card-icon {
+            font-size: clamp(2rem, 6vw, 2.5rem);
+            line-height: 1;
+        }
+        .card h3 {
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+            font-weight: 700;
+            line-height: 1.3;
+            color: #004d26;
+        }
+        .card p {
+            color: #3a4a5c;
+            font-size: clamp(0.9rem, 2.8vw, 1rem);
+            line-height: 1.5;
+        }
+        .card .btn {
+            margin-top: auto;
+            align-self: flex-start;
+        }
+        
+        /* Steps */
+        .steps {
+            background: linear-gradient(135deg, #f0fff4, #e6f7ec);
+            border-radius: clamp(32px, 6vw, 48px);
+            padding: clamp(24px, 5vw, 40px) clamp(20px, 4vw, 36px);
+            margin-top: clamp(16px, 4vw, 20px);
+            border: 2px solid #b3e0c2;
+        }
+        .step-list {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(20px, 4vw, 28px);
+            counter-reset: step-counter;
+        }
+        .step-item {
+            display: flex;
+            gap: clamp(14px, 3vw, 20px);
+            align-items: flex-start;
+            counter-increment: step-counter;
+        }
+        .step-number {
+            background: linear-gradient(135deg, #006633, #004d26);
+            color: white;
+            width: clamp(40px, 8vw, 44px);
+            height: clamp(40px, 8vw, 44px);
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            flex-shrink: 0;
+            box-shadow: 0 4px 8px rgba(0,102,51,0.2);
+        }
+        .step-text {
+            font-size: clamp(0.9rem, 2.8vw, 1rem);
+            line-height: 1.5;
+        }
+        .step-text strong {
+            font-size: clamp(1rem, 3vw, 1.1rem);
+            display: block;
+            margin-bottom: clamp(4px, 1vw, 6px);
+            font-weight: 700;
+            color: #004d26;
+        }
+        .step-text a {
+            color: #006633;
+            text-decoration: none;
+            word-break: break-all;
+            font-weight: 500;
+        }
+        .step-text a:hover { text-decoration: underline; }
+        
+        .alt-install {
+            background: #e6f7ec;
+            border-radius: clamp(16px, 4vw, 24px);
+            padding: clamp(14px, 3vw, 20px);
+            text-align: center;
+            margin-top: clamp(24px, 5vw, 32px);
+            font-size: clamp(0.9rem, 2.8vw, 1rem);
+            border-left: 4px solid #006633;
+        }
+        .steps-cta {
+            text-align: center;
+            margin-top: clamp(24px, 5vw, 28px);
+        }
+        
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+            gap: clamp(14px, 3vw, 20px);
+            justify-content: center;
+            margin-top: clamp(20px, 4vw, 30px);
+        }
+        .gallery-item {
+            background: #f1f5f9;
+            border-radius: clamp(20px, 4vw, 28px);
+            padding: clamp(10px, 2.5vw, 12px);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e2eaf1;
+            border-top: 3px solid #006633;
+        }
+        .gallery-img {
+            width: 100%;
+            aspect-ratio: 220/160;
+            background: linear-gradient(135deg, #006633, #009966);
+            border-radius: clamp(14px, 3vw, 20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-shadow: 0 0 6px rgba(0,0,0,0.5);
+            font-weight: bold;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .gallery-img::after {
+            content: "🇵🇹";
+            position: absolute;
+            font-size: clamp(2rem, 6vw, 3rem);
+            opacity: 0.2;
+        }
+        .gallery-url {
+            margin-top: clamp(8px, 2vw, 12px);
+            display: flex;
+            flex-direction: column;
+            gap: clamp(6px, 1.5vw, 8px);
+        }
+        .gallery-url input {
+            width: 100%;
+            padding: clamp(8px, 2vw, 10px) clamp(12px, 3vw, 14px);
+            border-radius: 40px;
+            border: 1px solid #cbd5e1;
+            font-size: clamp(0.75rem, 2.5vw, 0.85rem);
+            min-height: 40px;
+        }
+        .gallery-url input:focus {
+            outline: none;
+            border-color: #006633;
+            box-shadow: 0 0 0 3px rgba(0,102,51,0.1);
+        }
+        .gallery-url button {
+            background: #006633;
+            border: none;
+            color: white;
+            padding: clamp(8px, 2vw, 10px) clamp(16px, 4vw, 20px);
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+            font-weight: 600;
+            min-height: 40px;
+            transition: background 0.2s;
+        }
+        .gallery-url button:hover { background: #004d26; }
+        
+        /* CTA Block */
+        .cta-block {
+            text-align: center;
+            background: linear-gradient(115deg, #e6f7ec, #ffffff);
+            border-radius: clamp(32px, 6vw, 48px);
+            padding: clamp(32px, 7vw, 48px) clamp(20px, 4vw, 24px);
+            margin-bottom: clamp(16px, 4vw, 20px);
+            border: 2px solid #b3e0c2;
+        }
+        .offer-badge {
+            background: linear-gradient(135deg, #006633, #004d26);
+            color: white;
+            border-radius: 60px;
+            padding: clamp(8px, 2vw, 10px) clamp(16px, 4vw, 24px);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: clamp(16px, 4vw, 20px);
+            font-weight: 600;
+            font-size: clamp(0.9rem, 2.8vw, 1rem);
+            flex-wrap: wrap;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,102,51,0.2);
+        }
+        .cta-block h3 {
+            font-size: clamp(1.4rem, 4.5vw, 1.9rem);
+            margin-bottom: clamp(12px, 3vw, 16px);
+            line-height: 1.3;
+            color: #004d26;
+        }
+        .cta-block p {
+            max-width: 700px;
+            margin: 0 auto clamp(20px, 5vw, 28px);
+            font-size: clamp(0.95rem, 3vw, 1.05rem);
+            line-height: 1.5;
+        }
+        .cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: clamp(10px, 2.5vw, 14px);
+            justify-content: center;
+            margin: clamp(16px, 4vw, 20px) 0;
+        }
+        .cta-note {
+            background: #fff8e6;
+            border-radius: 60px;
+            padding: clamp(12px, 3vw, 16px) clamp(20px, 4vw, 24px);
+            max-width: 560px;
+            margin: clamp(24px, 5vw, 32px) auto 0;
+            font-size: clamp(0.9rem, 2.8vw, 1rem);
+            line-height: 1.4;
+            border-left: 4px solid #ff9900;
+        }
+        
+        /* Footer */
+        footer {
+            padding: clamp(32px, 7vw, 40px) 0;
+            text-align: center;
+            color: #5a6e7c;
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+            line-height: 1.6;
+            background: #f8fafc;
+            border-radius: clamp(32px, 6vw, 48px) clamp(32px, 6vw, 48px) 0 0;
+            margin-top: clamp(24px, 5vw, 40px);
+        }
+        footer a {
+            color: #006633;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        footer a:hover { text-decoration: underline; }
+        
+        /* Floating mobile CTA */
+        .mobile-cta {
+            display: none;
+            position: fixed;
+            bottom: clamp(12px, 3vw, 20px);
+            left: clamp(12px, 3vw, 20px);
+            right: clamp(12px, 3vw, 20px);
+            z-index: 999;
+            padding: clamp(8px, 2vw, 12px);
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,102,51,0.25);
+            animation: slideUp 0.3s ease;
+            border: 2px solid #006633;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .mobile-cta .btn {
+            width: 100%;
+            padding: clamp(12px, 3vw, 14px);
+            font-size: clamp(0.95rem, 3vw, 1rem);
+        }
+        
+        /* Quick access bar */
+        .quick-access {
+            display: flex;
+            flex-wrap: wrap;
+            gap: clamp(8px, 2vw, 12px);
+            justify-content: center;
+            margin: clamp(20px, 5vw, 40px) 0;
+            padding: clamp(12px, 3vw, 16px);
+            background: linear-gradient(135deg, #f0fff4, #e6f7ec);
+            border-radius: clamp(16px, 4vw, 24px);
+            border: 1px solid #b3e0c2;
+        }
+        .quick-access .btn {
+            padding: clamp(8px, 2vw, 10px) clamp(14px, 3vw, 18px);
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+        }
+        
+        /* Language switcher badge */
+        .lang-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #e6f7ec;
+            color: #006633;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        
+        /* Responsive breakpoints */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .logo-area {
+                justify-content: center;
+            }
+            .btn-group {
+                justify-content: center;
+                flex: none;
+            }
+            .hero-buttons .btn {
+                flex: 1;
+                min-width: 140px;
+            }
+            .step-item {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .step-number {
+                margin-bottom: 8px;
+            }
+            .cta-buttons .btn {
+                flex: 1;
+                min-width: 160px;
+                max-width: 280px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .btn-group {
+                width: 100%;
+            }
+            .btn-group .btn {
+                flex: 1;
+                min-width: 0;
+                font-size: 0.9rem;
+                padding: 10px 16px;
+            }
+            .hero h2 {
+                font-size: 1.7rem;
+            }
+            .section-title {
+                font-size: 1.4rem;
+            }
+            .card {
+                padding: 20px 16px;
+            }
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            .quick-access {
+                flex-direction: column;
+            }
+            .quick-access .btn {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            .brand h1 {
+                font-size: 1.3rem;
+            }
+            .btn-large {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* Show mobile CTA on small screens */
+        @media (max-width: 768px) {
+            .mobile-cta {
+                display: block;
+            }
+            .desktop-only {
+                display: none;
+            }
+        }
+        @media (min-width: 769px) {
+            .mobile-only {
+                display: none;
+            }
+        }
+        
+        /* Accessibility */
+        .btn:focus, 
+        input:focus,
+        a:focus {
+            outline: 2px solid #006633;
+            outline-offset: 2px;
+        }
+        
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+        
+        /* Portuguese phrase highlights */
+        .pt-phrase {
+            font-style: italic;
+            color: #006633;
+            font-weight: 500;
+            background: #f0fff4;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header / навигация -->
+    <nav class="navbar" aria-label="Основная навигация">
+        <div class="logo-area">
+            <div class="cat-icon" aria-hidden="true">🇵🇹</div>
+            <div class="brand">
+                <h1>Feekool Português <span class="lang-badge">PT/BR</span></h1>
+                <p>форум для изучения португальского на GitHub</p>
+            </div>
+        </div>
+        <div class="btn-group">
+            <a href="https://feekool.github.io" target="_blank" class="btn btn-outline" aria-label="Открыть демо">👁️ Демо</a>
+            <a href="#contact" class="btn btn-primary">✉️ Связаться</a>
+        </div>
+    </nav>
+
+    <!-- Hero блок -->
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="highlight">🇵🇹 <span class="pt-phrase">Vamos aprender português!</span> • Революция в языковом обучении</div>
+        <h2 id="hero-title">Ваш форум для изучения португальского<br>за 1 минуту на GitHub</h2>
+        <p>Создайте сообщество для практики языка, обмена материалами и живого общения. <span class="pt-phrase">Sem complicação</span> — без серверов, баз данных и сложной настройки.</p>
+        
+        <div class="hero-buttons">
+            <a href="https://feekool.github.io" target="_blank" class="btn btn-primary btn-large btn-full-mobile" aria-label="Посмотреть демо-версию форума для изучения португальского">
+                👁️ Смотреть демо 🇵🇹
+            </a>
+            <a href="https://github.com/feekool/feekool.github.io" target="_blank" class="btn btn-outline btn-large btn-full-mobile" aria-label="Перейти к шаблону на GitHub">
+                📦 Шаблон форума
+            </a>
+        </div>
+        
+        <div class="badge-speed">
+            ⏱️ 1 минута • 🆓 Бесплатно • ♾️ Обновления • 🌍 Португальский / Бразильский
+        </div>
+    </section>
+
+    <!-- Быстрый доступ к демо -->
+    <div class="quick-access" role="navigation" aria-label="Быстрые ссылки">
+        <a href="https://feekool.github.io" target="_blank" class="btn btn-outline">🔗 Демо форума</a>
+        <a href="#install" class="btn btn-outline">📚 Инструкция по установке</a>
+        <a href="#usecases" class="btn btn-outline">🎓 Идеи для курсов</a>
+        <a href="https://github.com/feekool/feekool.github.io" target="_blank" class="btn btn-outline">🐙 GitHub</a>
+    </div>
+
+    <!-- Преимущества для изучения языка -->
+    <section class="section" aria-labelledby="features-title">
+        <h2 id="features-title" class="section-title">✨ Почему Feekool идеален для изучения португальского?</h2>
+        <div class="cards-grid">
+            <article class="card">
+                <div class="card-icon" aria-hidden="true">🗣️</div>
+                <h3>Практика в реальном времени</h3>
+                <p>Организуйте разговорные клубы, текстовые дискуссии и взаимопомощь. <span class="pt-phrase">Pratique todos os dias!</span></p>
+                <a href="https://feekool.github.io" target="_blank" class="btn btn-outline">👉 Демо разговорного клуба</a>
+            </article>
+            <article class="card">
+                <div class="card-icon" aria-hidden="true">📚</div>
+                <h3>Библиотека материалов</h3>
+                <p>Делитесь учебниками, аудио, видео, карточками слов. Структурируйте по уровням: A1, A2, B1, B2, C1.</p>
+                <a href="https://feekool.github.io" target="_blank" class="btn btn-outline">📖 Демо библиотеки</a>
+            </article>
+            <article class="card">
+                <div class="card-icon" aria-hidden="true">👥</div>
+                <h3>Сообщество учеников и носителей</h3>
+                <p>Привлекайте носителей языка из Бразилии, Португалии, Анголы. <span class="pt-phrase">Converse com nativos!</span></p>
+                <a href="https://feekool.github.io" target="_blank" class="btn btn-outline">🌍 Демо сообщества</a>
+            </article>
+            <article class="card">
+                <div class="card-icon" aria-hidden="true">🎯</div>
+                <h3>Гибкая структура под ваши задачи</h3>
+                <p>Адаптируйте под онлайн-школу, репетиторство, языковой клуб, подготовку к экзаменам (CAPLE, CELPE-Bras).</p>
+                <a href="https://feekool.github.io" target="_blank" class="btn btn-outline">⚙️ Демо настроек</a>
+            </article>
+        </div>
+    </section>
+
+    <!-- Установка -->
+    <section class="section" id="install" aria-labelledby="install-title">
+        <h2 id="install-title" class="section-title">📦 Установка форума за 1 минуту</h2>
+        <p style="text-align: center; margin-bottom: 24px; color: #4b5b6c; max-width: 700px; margin-left: auto; margin-right: auto;">
+            Не нужно быть программистом. Следуйте инструкции — и ваш форум для изучения португальского будет готов!
+        </p>
+        
+        <div class="steps">
+            <ol class="step-list">
+                <li class="step-item">
+                    <div class="step-number" aria-hidden="true">1</div>
+                    <div class="step-text">
+                        <strong>Зарегистрируйтесь на GitHub</strong>
+                        Создайте бесплатный аккаунт на <a href="https://github.com" target="_blank">github.com</a>
+                    </div>
+                </li>
+                <li class="step-item">
+                    <div class="step-number" aria-hidden="true">2</div>
+                    <div class="step-text">
+                        <strong>Откройте шаблон</strong><br>
+                        <a href="https://github.com/feekool/feekool.github.io" target="_blank">github.com/feekool/feekool.github.io</a>
+                    </div>
+                </li>
+                <li class="step-item">
+                    <div class="step-number" aria-hidden="true">3</div>
+                    <div class="step-text">
+                        <strong>Нажмите "Use this template"</strong> → "Create a new repository". Назовите его, например, <span class="pt-phrase">"portugues-comunidade"</span>
+                    </div>
+                </li>
+                <li class="step-item">
+                    <div class="step-number" aria-hidden="true">4</div>
+                    <div class="step-text">
+                        <strong>Включите GitHub Pages</strong>: Settings → Pages → ветка main → Save. Через минуту форум онлайн!
+                    </div>
+                </li>
+                <li class="step-item">
+                    <div class="step-number" aria-hidden="true">5</div>
+                    <div class="step-text">
+                        <strong>Готово! 🎉</strong> Ваш форум работает. Добавляйте разделы: <span class="pt-phrase">Gramática</span>, <span class="pt-phrase">Vocabulário</span>, <span class="pt-phrase">Conversação</span>, <span class="pt-phrase">Cultura Lusófona</span>.
+                    </div>
+                </li>
+            </ol>
+            
+            <div class="alt-install">
+                💡 <strong>Альтернатива:</strong> Скачайте архив и установите на любой хостинг со статическим HTML. Но GitHub Pages — самый простой и бесплатный путь.
+            </div>
+            
+            <div class="steps-cta">
+                <a href="https://feekool.github.io" target="_blank" class="btn btn-primary btn-large btn-full-mobile" style="margin-bottom: 12px;">
+                    👁️ Сначала посмотрите демо!
+                </a><br>
+                <a href="https://github.com/feekool/feekool.github.io" target="_blank" class="btn btn-outline btn-large btn-full-mobile">
+                    ⚡ Использовать шаблон
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Сценарии использования для изучения португальского -->
+    <section class="section" id="usecases" aria-labelledby="usecases-title">
+        <h2 id="usecases-title" class="section-title">🎓 Один форум — тысячи способов учить португальский</h2>
+        <div class="cards-grid">
+            <div class="card"><div class="card-icon">🏫</div><h3>Онлайн-школа языка</h3><p>Уроки, домашние задания, прогресс учеников, обратная связь.</p><a href="https://feekool.github.io" target="_blank" class="btn btn-outline">👁️ Демо школы</a></div>
+            <div class="card"><div class="card-icon">👨‍🏫</div><h3>Репетиторство</h3><p>Персональные группы, расписание, материалы для каждого ученика.</p><a href="https://feekool.github.io" target="_blank" class="btn btn-outline">👁️ Демо репетитора</a></div>
+            <div class="card"><div class="card-icon">💬</div><h3>Разговорный клуб</h3><p>Еженедельные встречи, темы для обсуждения, запись аудио-ответов.</p><a href="https://feekool.github.io" target="_blank" class="btn btn-outline">👁️ Демо клуба</a></div>
+            <div class="card"><div class="card-icon">📝</div><h3>Подготовка к экзаменам</h3><p>Тесты, типовые задания, разбор ошибок для CAPLE, CELPE-Bras.</p><a href="https://feekool.github.io" target="_blank" class="btn btn-outline">👁️ Демо экзаменов</a></div>
+            <div class="card"><div class="card-icon">🌎</div><h3>Культура и путешествия</h3><p>Обсуждение Бразилии, Португалии, Африки: музыка, кино, традиции.</p><a href="https://feekool.github.io" target="_blank" class="btn btn-outline">👁️ Демо культуры</a></div>
+            <div class="card"><div class="card-icon">🔤</div><h3>Словарь и грамматика</h3><p>Карточки слов, упражнения, объяснения правил с примерами.</p><a href="https://feekool.github.io" target="_blank" class="btn btn-outline">👁️ Демо грамматики</a></div>
+            <div class="card"><div class="card-icon">🤝</div><h3>Языковой обмен</h3><p>Поиск партнёров: вы помогаете с русским, они — с португальским.</p><a href="https://feekool.github.io" target="_blank" class="btn btn-outline">👁️ Демо обмена</a></div>
+            <div class="card"><div class="card-icon">📰</div><h3>Новости на португальском</h3><p>Простые новости для чтения, обсуждение, перевод сложных слов.</p><a href="https://feekool.github.io" target="_blank" class="btn btn-outline">👁️ Демо новостей</a></div>
+        </div>
+        <p style="text-align: center; margin-top: clamp(24px, 5vw, 36px); background: linear-gradient(135deg, #f0fff4, #e6f7ec); padding: clamp(12px, 3vw, 16px); border-radius: 60px; font-size: clamp(0.9rem, 2.8vw, 1rem); border: 1px solid #b3e0c2;">
+            🛠️ Нужна уникальная структура или дизайн? <a href="https://github.com/feekool/feekool.github.io/issues" target="_blank" style="color: #006633; font-weight: 600;">Свяжитесь с нами</a> — поможем адаптировать под ваши цели.
+        </p>
+    </section>
+
+    <!-- Галерея примеров -->
+    <section class="section" aria-labelledby="gallery-title">
+        <h2 id="gallery-title" class="section-title">🖼️ Примеры оформления форума</h2>
+        <div class="gallery" id="galleryContainer">
+            <div class="gallery-item" data-id="0">
+                <div class="gallery-img" style="background-image: url('https://picsum.photos/id/13/250/160');"></div>
+                <div style="text-align: center; margin-top: 8px; font-weight: 500; color: #004d26;">📚 Раздел: Gramática</div>
+            </div>
+            <div class="gallery-item" data-id="1">
+                <div class="gallery-img" style="background-image: url('https://picsum.photos/id/26/250/160');"></div>
+                <div style="text-align: center; margin-top: 8px; font-weight: 500; color: #004d26;">💬 Раздел: Conversação</div>
+            </div>
+            <div class="gallery-item" data-id="2">
+                <div class="gallery-img" style="background-image: url('https://picsum.photos/id/85/250/160');"></div>
+                <div style="text-align: center; margin-top: 8px; font-weight: 500; color: #004d26;">🌎 Раздел: Cultura</div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 24px;">
+            <a href="https://feekool.github.io" target="_blank" class="btn btn-primary">🎨 Посмотреть больше примеров в демо</a>
+        </div>
+    </section>
+
+    <!-- CTA блок -->
+    <section class="cta-block" id="contact" aria-labelledby="cta-title">
+        <div class="offer-badge">🔥 <span class="pt-phrase">Comece agora!</span> Лучшее решение для изучения португальского 🔥</div>
+        <h3 id="cta-title" style="font-size: clamp(1.4rem, 4.5vw, 1.9rem); margin-bottom: 12px;">Создайте своё языковое пространство</h3>
+        <p style="max-width: 700px; margin: 0 auto 24px; font-size: clamp(0.95rem, 3vw, 1.05rem);">
+            Замените разрозненные чаты и почту единой платформой. Полный контроль, структура и мотивация для учеников. <span class="pt-phrase">Juntos vamos mais longe!</span>
+        </p>
+        
+        <div class="cta-buttons">
+            <a href="https://feekool.github.io" target="_blank" class="btn btn-primary btn-large" aria-label="Открыть демо-презентацию форума для португальского">
+                📢 Презентация 🇵🇹
+            </a>
+            <a href="https://feekool.github.io" target="_blank" class="btn btn-outline btn-large" aria-label="Открыть демо-версию форума">
+                🚀 Демо-форум
+            </a>
+            <a href="https://github.com/feekool/feekool.github.io/issues" target="_blank" class="btn btn-outline btn-large" aria-label="Связаться для консультации">
+                💬 Консультация
+            </a>
+        </div>
+        
+        <div class="cta-note">
+            ⚡ <strong>Бесплатная помощь в настройке!</strong> Напишите нам — поможем создать структуру форума, разделы и материалы специально для обучения португальскому. <span class="pt-phrase">Estamos aqui para ajudar!</span>
+        </div>
+    </section>
+
+    <!-- Финальные кнопки -->
+    <div style="display: flex; justify-content: center; gap: clamp(12px, 3vw, 24px); flex-wrap: wrap; margin: clamp(16px, 4vw, 40px) 0;" role="navigation" aria-label="Основные действия">
+        <a href="https://feekool.github.io" target="_blank" class="btn btn-primary btn-large" aria-label="Перейти к демо-презентации форума для португальского">
+            🎯 Демо-презентация 🇵🇹
+        </a>
+        <a href="https://feekool.github.io" target="_blank" class="btn btn-outline btn-large" aria-label="Открыть предварительную версию форума">
+            👁️ Предварительная версия
+        </a>
+        <a href="https://github.com/feekool/feekool.github.io" target="_blank" class="btn btn-outline btn-large" aria-label="Перейти к коду проекта на GitHub">
+            🐙 GitHub проект
+        </a>
+    </div>
+
+    <footer>
+        <p>© Feekool Português — форум для изучения португальского на GitHub Pages. Базовая open-source версия распространяется свободно.<br>
+        Адаптации под онлайн-школы, репетиторство, языковые клубы — <a href="https://feekool.github.io/" target="_blank">свяжитесь с нами</a>.</p>
+        <p style="margin-top: 12px;">🚀 Никакого бэкенда, никаких серверов — только ваш контент и живое общение на португальском.</p>
+        <p style="margin-top: 8px;">
+            <a href="https://feekool.github.io" target="_blank" style="color: #006633; font-weight: 600;">👁️ Открыть демо-форум сейчас</a> • 
+            <span class="pt-phrase" style="margin-left: 8px;">Obrigado por visitar! 🙏</span>
+        </p>
+    </footer>
+</div>
+
+<!-- Плавающая кнопка для мобильных -->
+<div class="mobile-cta" role="navigation" aria-label="Быстрый доступ к демо">
+    <a href="https://feekool.github.io" target="_blank" class="btn btn-primary" aria-label="Открыть демо-версию форума для изучения португальского">
+        🚀 Открыть демо 🇵🇹
+    </a>
+</div>
+
+<!-- Скрипт для галереи -->
+<script>
+    (function() {
+        const galleryContainer = document.getElementById('galleryContainer');
+        if (!galleryContainer) return;
+
+        function updateGalleryImage(item, imgDiv, inputField) {
+            let newUrl = inputField.value.trim();
+            if (!newUrl) {
+                newUrl = "https://via.placeholder.com/250x160?text=Português";
+            }
+            try {
+                new URL(newUrl);
+                imgDiv.style.backgroundImage = `url('${newUrl.replace(/'/g, "\\'")}')`;
+            } catch(e) {
+                alert('Пожалуйста, введите корректный URL изображения');
+                return;
+            }
+            imgDiv.style.backgroundSize = 'cover';
+            imgDiv.style.backgroundPosition = 'center';
+        }
+
+        const items = galleryContainer.querySelectorAll('.gallery-item');
+        items.forEach(item => {
+            const imgDiv = item.querySelector('.gallery-img');
+            const inputField = item.querySelector('input');
+            const btn = item.querySelector('.update-img');
+            
+            if (btn && imgDiv && inputField) {
+                if (inputField.value) {
+                    imgDiv.style.backgroundImage = `url('${inputField.value}')`;
+                    imgDiv.style.backgroundSize = 'cover';
+                }
+                
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    updateGalleryImage(item, imgDiv, inputField);
+                });
+                
+                inputField.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        updateGalleryImage(item, imgDiv, inputField);
+                    }
+                });
+            }
+        });
+        
+        // Плавное появление мобильного CTA при скролле
+        const mobileCta = document.querySelector('.mobile-cta');
+        if (mobileCta) {
+            let lastScroll = 0;
+            window.addEventListener('scroll', () => {
+                const currentScroll = window.pageYOffset;
+                if (currentScroll > 300 && currentScroll > lastScroll) {
+                    mobileCta.style.transform = 'translateY(0)';
+                    mobileCta.style.opacity = '1';
+                } else if (currentScroll < 100) {
+                    mobileCta.style.transform = 'translateY(100px)';
+                    mobileCta.style.opacity = '0';
+                }
+                lastScroll = currentScroll;
+            }, { passive: true });
+        }
+    })();
+</script>
+
+<!-- Structured data for SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Feekool Português",
+  "description": "Создайте форум для изучения португальского языка на GitHub Pages за 1 минуту. Курсы, практика, сообщество — без серверов и сложной настройки.",
+  "applicationCategory": "EducationApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "RUB"
+  },
+  "url": "https://feekool.github.io",
+  "inLanguage": ["ru", "pt", "pt-BR"],
+  "keywords": ["португальский язык", "изучение языка", "онлайн-курсы", "языковой форум", "разговорный клуб", "репетиторство", "Бразилия", "Португалия"]
+}
+</script>
+</body>
+</html>
